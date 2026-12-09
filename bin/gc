@@ -1888,7 +1888,9 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     function mrCandidates() {{
-      return records.filter((record) => normalizedStatus(record) === STATUS_NOT_LIVE);
+      return records
+        .filter((record) => normalizedStatus(record) === STATUS_NOT_LIVE)
+        .sort(compareRecords);
     }}
 
     function renderBulkMrList() {{
