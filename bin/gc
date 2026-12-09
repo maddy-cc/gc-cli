@@ -1090,48 +1090,56 @@ def render_dashboard(indexed_records, ledger_path):
   <style>
     :root {{
       color-scheme: light;
-      --bg: #f4f6f8;
-      --panel: #ffffff;
-      --panel-soft: #fbfcfe;
-      --text: #17202b;
-      --muted: #667085;
-      --muted-2: #98a2b3;
-      --line: #d8dee8;
-      --line-soft: #eef1f5;
-      --accent: #0b7a75;
-      --accent-strong: #075f5a;
-      --accent-soft: #e5f4f2;
-      --indigo: #4657c8;
-      --indigo-soft: #eef0ff;
-      --danger: #b42318;
+      --canvas: #f4f5f2;
+      --surface: #ffffff;
+      --surface-subtle: #f8f9f7;
+      --surface-hover: #f5f7f5;
+      --ink: #18201d;
+      --ink-soft: #44514c;
+      --muted: #69756f;
+      --muted-light: #9aa39e;
+      --line: #dce1dd;
+      --line-soft: #eaeeeb;
+      --primary: #176b52;
+      --primary-hover: #105641;
+      --primary-soft: #e9f4ef;
+      --blue: #315aa8;
+      --blue-soft: #edf2fb;
+      --amber: #916316;
+      --amber-soft: #fff6df;
+      --danger: #b23a37;
       --danger-soft: #fff1f0;
-      --danger-line: #f2b8b5;
-      --shadow: 0 18px 44px rgba(20, 31, 46, 0.10);
-      --shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --focus: rgba(23, 107, 82, 0.18);
+      --shadow-sm: 0 1px 2px rgba(21, 31, 27, 0.05);
+      --shadow-md: 0 12px 32px rgba(21, 31, 27, 0.08);
     }}
 
     * {{ box-sizing: border-box; }}
 
+    html {{
+      background: var(--canvas);
+    }}
+
     body {{
       margin: 0;
       min-height: 100vh;
-      background:
-        linear-gradient(180deg, #eef3f7 0, var(--bg) 240px);
-      color: var(--text);
+      background: var(--canvas);
+      color: var(--ink);
       font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }}
 
     header {{
-      border-bottom: 1px solid rgba(216, 222, 232, 0.78);
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
-      z-index: 3;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
     }}
 
     .wrap {{
-      width: min(1540px, calc(100vw - 96px));
+      width: min(1440px, calc(100vw - 64px));
       margin: 0 auto;
     }}
 
@@ -1139,68 +1147,84 @@ def render_dashboard(indexed_records, ledger_path):
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      padding: 24px 0 18px;
+      min-height: 72px;
+      gap: 32px;
+      padding: 12px 0;
     }}
 
     .title-row {{
       display: flex;
       align-items: center;
-      gap: 12px;
+      min-width: 0;
+      gap: 11px;
     }}
 
     .brand-mark {{
       display: grid;
       place-items: center;
-      width: 38px;
-      height: 38px;
-      border: 1px solid rgba(11, 122, 117, 0.20);
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent-strong);
-      font-weight: 800;
-      box-shadow: var(--shadow-soft);
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #ffffff;
+      font: 750 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }}
 
     h1 {{
       margin: 0;
-      font-size: 23px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 720;
       letter-spacing: 0;
     }}
 
     .sub {{
-      margin-top: 4px;
+      margin-top: 2px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
       word-break: break-all;
     }}
 
-    .stats {{
-      display: grid;
-      grid-template-columns: repeat(3, minmax(96px, 1fr));
-      gap: 12px;
-      min-width: 360px;
+    .icon {{
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      pointer-events: none;
     }}
 
     .header-side {{
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+    }}
+
+    .stats {{
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-left: 8px;
+      padding-left: 8px;
+      border-left: 1px solid var(--line);
     }}
 
     .stat {{
-      border: 1px solid var(--line-soft);
-      border-radius: 8px;
-      padding: 12px 14px;
-      background: var(--panel);
-      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 0 12px;
+      white-space: nowrap;
     }}
 
     .stat strong {{
-      display: block;
-      font-size: 22px;
-      line-height: 1.1;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1;
       font-variant-numeric: tabular-nums;
     }}
 
@@ -1209,128 +1233,166 @@ def render_dashboard(indexed_records, ledger_path):
       font-size: 12px;
     }}
 
+    .filter-band {{
+      border-top: 1px solid var(--line-soft);
+      background: var(--surface-subtle);
+    }}
+
     .filters {{
       display: grid;
-      grid-template-columns: minmax(260px, 1.6fr) minmax(150px, 0.9fr) minmax(150px, 0.9fr) minmax(150px, 0.9fr) 104px;
-      gap: 12px;
-      padding: 0 0 18px;
+      grid-template-columns: minmax(300px, 1.5fr) repeat(3, minmax(148px, 0.7fr)) auto;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 0;
+    }}
+
+    .search-control {{
+      position: relative;
+    }}
+
+    .search-control .icon {{
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      color: var(--muted);
+      transform: translateY(-50%);
+    }}
+
+    .search-control input {{
+      width: 100%;
+      padding-left: 38px;
     }}
 
     input, select, button {{
-      height: 40px;
+      height: 38px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--panel);
-      color: var(--text);
-      padding: 0 13px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0 12px;
       font: inherit;
       outline: none;
-      transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease, transform 150ms ease;
+      transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease, color 160ms ease;
     }}
 
-    input:focus, select:focus {{
-      border-color: rgba(11, 122, 117, 0.48);
-      box-shadow: 0 0 0 3px rgba(11, 122, 117, 0.12);
+    input:focus, select:focus, button:focus-visible {{
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus);
     }}
 
     input::placeholder {{
-      color: var(--muted-2);
+      color: var(--muted-light);
     }}
 
     button {{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       cursor: pointer;
-      background: var(--accent);
+      background: var(--primary);
       color: white;
-      border-color: var(--accent);
+      border-color: var(--primary);
       font-weight: 650;
+      white-space: nowrap;
     }}
 
     button:hover {{
-      background: var(--accent-strong);
-      transform: translateY(-1px);
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
     }}
 
     button:active {{
-      transform: translateY(0);
+      opacity: 0.88;
+    }}
+
+    button:disabled {{
+      cursor: not-allowed;
+      opacity: 0.52;
     }}
 
     button.secondary {{
-      background: var(--panel);
+      background: var(--surface);
       border-color: var(--line);
-      color: var(--text);
-      box-shadow: var(--shadow-soft);
+      color: var(--ink-soft);
+      box-shadow: var(--shadow-sm);
     }}
 
     button.secondary:hover {{
-      background: #f8fafc;
-      border-color: #c7d0dd;
+      background: var(--surface-hover);
+      border-color: #c4cbc6;
+      color: var(--ink);
+    }}
+
+    button.ghost {{
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+      box-shadow: none;
+    }}
+
+    button.ghost:hover {{
+      background: #ebefec;
+      border-color: transparent;
+      color: var(--ink);
+    }}
+
+    button.icon-button {{
+      width: 38px;
+      min-width: 38px;
+      padding: 0;
     }}
 
     button.danger {{
       background: var(--danger-soft);
-      border-color: var(--danger-line);
+      border-color: transparent;
       color: var(--danger);
-      min-width: 72px;
-      height: 32px;
-      padding: 0 11px;
+      width: 34px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0;
     }}
 
     button.danger:hover {{
-      background: #ffe8e6;
-      border-color: var(--danger);
-      transform: none;
+      background: #fce3e1;
+      border-color: transparent;
     }}
 
     .actions {{
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       white-space: nowrap;
     }}
 
     button.status-button {{
-      min-width: 72px;
-      height: 32px;
-      padding: 0 11px;
-      background: #fff8e7;
-      border-color: #f2d28f;
-      color: #8a5a00;
+      min-width: 70px;
+      height: 34px;
+      padding: 0 10px;
+      background: var(--amber-soft);
+      border-color: #ead29c;
+      color: var(--amber);
+      font-size: 12px;
     }}
 
     button.status-button.is-live {{
-      background: var(--accent-soft);
-      border-color: rgba(11, 122, 117, 0.24);
-      color: var(--accent);
+      background: var(--primary-soft);
+      border-color: #bcdccf;
+      color: var(--primary);
     }}
 
     button.status-button:hover {{
-      transform: none;
-      background: #fff3cf;
-      border-color: #d39b28;
+      background: #ffefc7;
+      border-color: #dcbf7e;
     }}
 
     button.status-button.is-live:hover {{
-      background: #d9efec;
-      border-color: rgba(11, 122, 117, 0.42);
-    }}
-
-    button.mr-button {{
-      min-width: 62px;
-      height: 32px;
-      padding: 0 11px;
-      background: var(--indigo-soft);
-      border-color: rgba(70, 87, 200, 0.18);
-      color: var(--indigo);
-    }}
-
-    button.mr-button:hover {{
-      transform: none;
-      background: #e2e6ff;
-      border-color: rgba(70, 87, 200, 0.38);
+      background: #dbede5;
+      border-color: #9bcbb8;
     }}
 
     main {{
-      padding: 24px 0 38px;
+      padding: 24px 0 48px;
     }}
 
     .summary {{
@@ -1339,21 +1401,22 @@ def render_dashboard(indexed_records, ledger_path):
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      min-height: 32px;
+      margin-bottom: 8px;
       font-size: 13px;
     }}
 
     .summary strong {{
-      color: var(--text);
+      color: var(--ink);
       font-weight: 700;
     }}
 
     .table-shell {{
       overflow: hidden;
-      border: 1px solid var(--line-soft);
-      border-radius: 8px;
-      background: var(--panel);
-      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
     }}
 
     .table-scroll {{
@@ -1367,7 +1430,7 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     th, td {{
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-bottom: 1px solid var(--line-soft);
       text-align: left;
       vertical-align: middle;
@@ -1375,11 +1438,12 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     th {{
-      background: var(--panel-soft);
-      color: #475467;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
+      height: 42px;
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 720;
+      letter-spacing: 0;
     }}
 
     tr:last-child td {{
@@ -1387,21 +1451,22 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     tbody tr {{
-      transition: background 140ms ease;
+      transition: background 160ms ease;
     }}
 
     tbody tr:hover {{
-      background: #fbfcfd;
+      background: var(--surface-hover);
     }}
 
     .project-name {{
-      font-weight: 700;
+      color: var(--ink);
+      font-weight: 680;
     }}
 
     .branch {{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
-      color: #263445;
+      font-size: 12px;
+      color: var(--ink-soft);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1410,12 +1475,12 @@ def render_dashboard(indexed_records, ledger_path):
     .pill {{
       display: inline-flex;
       align-items: center;
-      min-height: 24px;
-      border: 1px solid rgba(11, 122, 117, 0.16);
-      border-radius: 8px;
-      padding: 2px 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      min-height: 23px;
+      border: 1px solid #cce2d9;
+      border-radius: 5px;
+      padding: 1px 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
       font-size: 12px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
@@ -1426,15 +1491,15 @@ def render_dashboard(indexed_records, ledger_path):
       width: auto;
       max-width: 100%;
       box-sizing: border-box;
-      min-height: 24px;
-      border: 1px solid rgba(70, 87, 200, 0.16);
-      border-radius: 8px;
-      padding: 2px 9px;
-      background: var(--indigo-soft);
-      color: var(--indigo);
+      min-height: 23px;
+      border: 1px solid #d2dced;
+      border-radius: 5px;
+      padding: 1px 8px;
+      background: var(--blue-soft);
+      color: var(--blue);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 650;
       line-height: 1.35;
       white-space: normal;
       overflow-wrap: anywhere;
@@ -1456,7 +1521,7 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     .empty {{
-      padding: 36px;
+      padding: 48px 24px;
       text-align: center;
       color: var(--muted);
       border-top: 1px solid var(--line-soft);
@@ -1467,16 +1532,17 @@ def render_dashboard(indexed_records, ledger_path):
       align-items: center;
       justify-content: flex-end;
       gap: 10px;
-      padding: 14px 16px;
+      min-height: 56px;
+      padding: 10px 14px;
       border-top: 1px solid var(--line-soft);
-      background: var(--panel);
+      background: var(--surface-subtle);
       color: var(--muted);
       font-size: 13px;
     }}
 
     .pagination select {{
       width: 104px;
-      height: 32px;
+      height: 34px;
       padding: 0 8px;
     }}
 
@@ -1487,30 +1553,31 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     .pager button {{
-      min-width: 32px;
-      height: 32px;
-      padding: 0 9px;
-      background: var(--panel);
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      background: var(--surface);
       border-color: var(--line);
-      color: var(--text);
+      color: var(--ink-soft);
       box-shadow: none;
+      font-size: 12px;
     }}
 
     .pager button:hover {{
-      background: #f8fafc;
-      transform: none;
+      background: var(--surface-hover);
     }}
 
     .pager button.active {{
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--ink);
+      border-color: var(--ink);
       color: white;
     }}
 
     .pager button:disabled {{
       cursor: not-allowed;
-      color: var(--muted-2);
-      background: #f8fafc;
+      color: var(--muted-light);
+      background: var(--surface-subtle);
+      opacity: 0.7;
     }}
 
     .modal-backdrop {{
@@ -1518,9 +1585,10 @@ def render_dashboard(indexed_records, ledger_path):
       inset: 0;
       display: grid;
       place-items: center;
-      padding: 20px;
-      background: rgba(15, 23, 42, 0.34);
-      z-index: 10;
+      padding: 24px;
+      background: rgba(20, 28, 25, 0.54);
+      backdrop-filter: blur(3px);
+      z-index: 20;
     }}
 
     .modal-backdrop[hidden] {{
@@ -1528,36 +1596,41 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     .modal {{
-      width: min(520px, 100%);
-      border: 1px solid var(--line-soft);
+      width: min(560px, 100%);
+      max-height: min(760px, calc(100vh - 48px));
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.5);
       border-radius: 8px;
-      background: var(--panel);
-      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+      background: var(--surface);
+      box-shadow: 0 28px 72px rgba(15, 25, 21, 0.28);
     }}
 
     .modal.wide {{
-      width: min(760px, 100%);
+      width: min(780px, 100%);
     }}
 
     .modal-head {{
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 20px 22px 14px;
+      min-height: 70px;
+      padding: 15px 18px 15px 22px;
       border-bottom: 1px solid var(--line-soft);
     }}
 
     .modal-title {{
       margin: 0;
-      font-size: 18px;
-      font-weight: 750;
+      font-size: 17px;
+      font-weight: 720;
     }}
 
     .modal-body {{
       display: grid;
       gap: 14px;
-      padding: 18px 22px 20px;
+      max-height: calc(100vh - 118px);
+      overflow: auto;
+      padding: 20px 22px 22px;
     }}
 
     .field {{
@@ -1566,9 +1639,9 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     .field label {{
-      color: #344054;
+      color: var(--ink-soft);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 680;
     }}
 
     .field-note {{
@@ -1581,7 +1654,7 @@ def render_dashboard(indexed_records, ledger_path):
       align-items: center;
       justify-content: flex-end;
       gap: 10px;
-      padding-top: 4px;
+      padding-top: 6px;
     }}
 
     .modal-status {{
@@ -1591,7 +1664,7 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     .modal-status.ok {{
-      color: var(--accent);
+      color: var(--primary);
     }}
 
     .modal-status.error {{
@@ -1601,7 +1674,7 @@ def render_dashboard(indexed_records, ledger_path):
     .mr-list {{
       display: grid;
       gap: 8px;
-      max-height: 360px;
+      max-height: 390px;
       overflow: auto;
       padding-right: 4px;
     }}
@@ -1611,10 +1684,17 @@ def render_dashboard(indexed_records, ledger_path):
       grid-template-columns: 22px 1fr;
       gap: 10px;
       align-items: start;
-      border: 1px solid var(--line-soft);
-      border-radius: 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
       padding: 12px;
-      background: var(--panel-soft);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease;
+    }}
+
+    .mr-item:hover {{
+      border-color: #b9c6bf;
+      background: var(--surface-hover);
     }}
 
     .mr-item input {{
@@ -1653,63 +1733,154 @@ def render_dashboard(indexed_records, ledger_path):
     }}
 
     .mr-result.ok {{
-      color: var(--accent);
+      color: var(--primary);
     }}
 
     .mr-result.error {{
       color: var(--danger);
     }}
 
-    @media (max-width: 860px) {{
-      .topbar {{
-        align-items: stretch;
-        flex-direction: column;
-      }}
-
-      .header-side {{
-        align-items: stretch;
-        flex-direction: column;
-      }}
-
+    @media (max-width: 1100px) {{
       .stats {{
-        min-width: 0;
-        grid-template-columns: repeat(3, 1fr);
+        display: none;
       }}
 
       .filters {{
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(130px, 0.8fr)) auto;
       }}
+    }}
+
+    @media (max-width: 820px) {{
+      .wrap {{
+        width: min(100vw - 32px, 1440px);
+      }}
+
+      .topbar {{
+        gap: 16px;
+      }}
+
+      .filters {{
+        grid-template-columns: 1fr 1fr;
+      }}
+
+      .search-control {{ grid-column: 1 / -1; }}
 
       .table-scroll {{
         overflow-x: auto;
       }}
 
       table {{
-        min-width: 1040px;
+        min-width: 980px;
       }}
     }}
 
     @media (max-width: 560px) {{
       .wrap {{
-        width: min(100vw - 22px, 1540px);
+        width: min(100vw - 24px, 1440px);
+      }}
+
+      .topbar {{
+        min-height: auto;
+        align-items: flex-start;
+        padding: 12px 0;
       }}
 
       .title-row {{
-        align-items: flex-start;
+        min-width: 0;
       }}
 
       .brand-mark {{
-        width: 34px;
-        height: 34px;
+        width: 38px;
+        height: 38px;
       }}
 
-      .stats {{
+      .sub {{
+        max-width: 42vw;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }}
+
+      .header-side {{ gap: 6px; }}
+
+      .header-side button .button-label {{ display: none; }}
+
+      .header-side button {{
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        padding: 0;
+      }}
+
+      .filters {{
         grid-template-columns: 1fr;
+      }}
+
+      .search-control {{ grid-column: auto; }}
+
+      main {{ padding-top: 16px; }}
+
+      .summary {{ margin-bottom: 6px; }}
+
+      .pagination {{
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }}
+
+      .pager {{
+        width: 100%;
+        overflow-x: auto;
+      }}
+
+      .modal-backdrop {{
+        place-items: end center;
+        padding: 0;
+      }}
+
+      .modal, .modal.wide {{
+        width: 100%;
+        max-height: calc(100vh - 16px);
+        border-radius: 8px 8px 0 0;
+      }}
+
+      .modal-body {{
+        padding: 18px 16px 20px;
+      }}
+
+      .modal-head {{
+        padding: 13px 12px 13px 16px;
+      }}
+
+      .modal-actions {{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }}
+
+      .modal-actions button {{ width: 100%; }}
+    }}
+
+    @media (prefers-reduced-motion: reduce) {{
+      *, *::before, *::after {{
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
       }}
     }}
   </style>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></symbol>
+    <symbol id="icon-git-pull-request" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><path d="M6 9v12"></path></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+    <symbol id="icon-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+    <symbol id="icon-plug" viewBox="0 0 24 24"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a6 6 0 0 1-12 0V8Z"></path></symbol>
+    <symbol id="icon-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-8H7v8"></path><path d="M7 3v5h8"></path></symbol>
+    <symbol id="icon-check-square" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
+  </svg>
   <header>
     <div class="wrap">
       <div class="topbar">
@@ -1721,8 +1892,14 @@ def render_dashboard(indexed_records, ledger_path):
           </div>
         </div>
         <div class="header-side">
-          <button id="bulkMrButton" type="button">提 MR</button>
-          <button id="gitlabSettings" class="secondary" type="button">GitLab 设置</button>
+          <button id="bulkMrButton" type="button" title="批量提 MR">
+            <svg class="icon" aria-hidden="true"><use href="#icon-git-pull-request"></use></svg>
+            <span class="button-label">提 MR</span>
+          </button>
+          <button id="gitlabSettings" class="secondary" type="button" title="GitLab 设置">
+            <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg>
+            <span class="button-label">GitLab 设置</span>
+          </button>
           <div class="stats" aria-label="记录统计">
             <div class="stat"><strong>{total}</strong><span>分支记录</span></div>
             <div class="stat"><strong>{projects}</strong><span>项目</span></div>
@@ -1730,12 +1907,20 @@ def render_dashboard(indexed_records, ledger_path):
           </div>
         </div>
       </div>
-      <div class="filters">
-        <input id="search" type="search" placeholder="搜索分支、迭代名称、功能、项目">
+    </div>
+    <div class="filter-band">
+      <div class="wrap filters">
+        <div class="search-control">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+          <input id="search" type="search" placeholder="搜索项目、分支、迭代或功能">
+        </div>
         <select id="project"><option value="">全部项目</option></select>
         <select id="iteration"><option value="">全部迭代</option></select>
         <select id="statusFilter"><option value="">全部状态</option><option value="未上线" selected>未上线</option><option value="已上线">已上线</option></select>
-        <button id="reset" type="button">重置</button>
+        <button id="reset" class="ghost" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-rotate-ccw"></use></svg>
+          重置
+        </button>
       </div>
     </div>
   </header>
@@ -1779,7 +1964,9 @@ def render_dashboard(indexed_records, ledger_path):
           <h2 id="gitlabModalTitle" class="modal-title">GitLab 设置</h2>
           <div id="gitlabTokenHint" class="sub">Access Token 只保存在本机配置文件。</div>
         </div>
-        <button id="closeGitlabModal" class="secondary" type="button">关闭</button>
+        <button id="closeGitlabModal" class="ghost icon-button" type="button" aria-label="关闭 GitLab 设置" title="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
       </div>
       <div class="modal-body">
         <div class="field">
@@ -1804,8 +1991,14 @@ def render_dashboard(indexed_records, ledger_path):
         </div>
         <div id="gitlabStatus" class="modal-status"></div>
         <div class="modal-actions">
-          <button id="testGitlab" class="secondary" type="button">测试连接</button>
-          <button id="saveGitlab" type="button">保存</button>
+          <button id="testGitlab" class="secondary" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-plug"></use></svg>
+            测试连接
+          </button>
+          <button id="saveGitlab" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg>
+            保存设置
+          </button>
         </div>
       </div>
     </section>
@@ -1818,15 +2011,23 @@ def render_dashboard(indexed_records, ledger_path):
           <h2 id="bulkMrModalTitle" class="modal-title">批量提 MR</h2>
           <div class="sub">仅展示状态为未上线的记录。成功创建或找到已有 MR 后会自动标记为已上线。</div>
         </div>
-        <button id="closeBulkMrModal" class="secondary" type="button">关闭</button>
+        <button id="closeBulkMrModal" class="ghost icon-button" type="button" aria-label="关闭批量提 MR" title="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
       </div>
       <div class="modal-body">
         <div id="bulkMrList" class="mr-list"></div>
         <div id="bulkMrStatus" class="modal-status"></div>
         <div id="bulkMrResults" class="mr-results"></div>
         <div class="modal-actions">
-          <button id="selectAllMr" class="secondary" type="button">全选</button>
-          <button id="submitBulkMr" type="button">提交选中 MR</button>
+          <button id="selectAllMr" class="secondary" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-check-square"></use></svg>
+            全选
+          </button>
+          <button id="submitBulkMr" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-git-pull-request"></use></svg>
+            提交选中 MR
+          </button>
         </div>
       </div>
     </section>
@@ -2161,7 +2362,9 @@ def render_dashboard(indexed_records, ledger_path):
 
       const prev = document.createElement("button");
       prev.type = "button";
-      prev.textContent = "上一页";
+      prev.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>`;
+      prev.setAttribute("aria-label", "上一页");
+      prev.title = "上一页";
       prev.disabled = currentPage <= 1;
       prev.addEventListener("click", () => {{
         currentPage = Math.max(1, currentPage - 1);
@@ -2190,7 +2393,9 @@ def render_dashboard(indexed_records, ledger_path):
 
       const next = document.createElement("button");
       next.type = "button";
-      next.textContent = "下一页";
+      next.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>`;
+      next.setAttribute("aria-label", "下一页");
+      next.title = "下一页";
       next.disabled = currentPage >= totalPages;
       next.addEventListener("click", () => {{
         currentPage = Math.min(totalPages, currentPage + 1);
@@ -2226,7 +2431,9 @@ def render_dashboard(indexed_records, ledger_path):
           <td>
             <div class="actions">
               <button class="${{statusClass}}" type="button" data-status-id="${{escapeAttr(record._gc_id)}}" data-next-status="${{escapeAttr(nextStatus)}}">${{escapeHtml(status)}}</button>
-              <button class="danger" type="button" data-delete="${{escapeAttr(record._gc_id)}}">删除</button>
+              <button class="danger" type="button" data-delete="${{escapeAttr(record._gc_id)}}" aria-label="删除记录" title="删除记录">
+                <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg>
+              </button>
             </div>
           </td>
         `;
