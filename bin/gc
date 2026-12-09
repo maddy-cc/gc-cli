@@ -2310,7 +2310,7 @@ def render_dashboard(indexed_records, ledger_path):
         const item = document.createElement("label");
         item.className = "mr-item";
         item.innerHTML = `
-          <input type="checkbox" value="${{escapeAttr(record._gc_id)}}" checked>
+          <input type="checkbox" value="${{escapeAttr(record._gc_id)}}">
           <div>
             <div class="mr-item-title">
               <span>${{escapeHtml(record.project)}}</span>
