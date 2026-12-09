@@ -863,11 +863,16 @@ def rename_branch(args):
 def create_branch(args):
     branch_meta = parse_branch_name(args.branch)
     repo = get_repo_context()
+    pull_args = ["pull", "--ff-only"]
 
     if args.dry_run:
         print("dry-run: 将执行以下操作")
+        print(f"  {format_git_command(pull_args)}")
         print(f"  git checkout -b {args.branch}")
     else:
+        print(f"当前基准分支: {repo['base_branch']}")
+        run_git_passthrough(pull_args, cwd=repo["repo_root"])
+        repo = get_repo_context()
         run_git(["checkout", "-b", args.branch], cwd=repo["repo_root"])
 
     record = {
